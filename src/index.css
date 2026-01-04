@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "general-sans";
+    src: url("./assets/GeneralSans-Regular.otf");
+}
