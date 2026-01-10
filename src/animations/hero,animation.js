@@ -1,10 +1,36 @@
 import gsap from "gsap";
 
-export const heroContentAnimation = (heroRef) => {
-  gsap.from(heroRef.current, {
+const animation = (target) => {
+  gsap.from(target.current, {
     opacity: 0,
-    delay:0.7,
+    delay:0.8,
     duration: 1,
-    // ease: "power2.out",
+    ease: "power1.out",
   });
+}
+
+export const heroContentAnimation = (target) => {
+  animation(target);
 };
+
+export const arrowAnimation = (target) => {
+  animation(target);
+};
+export const cloudsAnimation = (target) => {
+  gsap.from(target.current,{
+    y: "100vh",
+    delay: 0.8, 
+    duration: 1,
+    ease: "power1.out",
+  })
+};
+
+export const glowAnimation = (target) => {
+  gsap.from(target.current,{
+    y: "-100vh",
+    delay: 0.8, 
+    duration: 1,
+    ease: "power1.out",
+  })
+};
+

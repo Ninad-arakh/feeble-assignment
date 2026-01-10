@@ -3,17 +3,22 @@ import mac from "/mac.svg";
 import clouds from "/clouds.svg";
 import DecorativeBirds from "./DecorativeBirds";
 import downArrow from "/arrow-down-04.svg";
-import EclipseGlow from "./EclipseGlow";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
-import gsap from "gsap";
-import { heroContentAnimation } from "../animations/hero,animation";
+import EllipseGlow from "./Ellipse";
+import { arrowAnimation, cloudsAnimation, glowAnimation, heroContentAnimation } from "../animations/hero,animation";
 
 const HeroSection = () => {
   const heroContentRef = useRef(null);
+  const arrowRef = useRef(null)
+  const cloudsRef = useRef(null)
+  const ellipseRef =  useRef(null)
 
   useGSAP(() => {
-    heroContentAnimation(heroContentRef)
+    heroContentAnimation(heroContentRef);
+    arrowAnimation(arrowRef)
+    cloudsAnimation(cloudsRef)
+    glowAnimation(ellipseRef)
   }, []);
 
   return (
@@ -68,23 +73,24 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="mx-auto w-161.25 mt-[314.94px] flex justify-center flex-col items-center">
+      <div ref={arrowRef} className="mx-auto w-161.25 bottom-15 flex justify-center flex-col items-center absolute left-1/2 -translate-x-1/2">
         <h6 className="font-medium -tracking-[0.2px] text-[18px] text-[#1D2026]">
           Scroll to learn more
         </h6>
-        <img src={downArrow} alt="" className="h-8 w-8 mt-2" />
+        <img src={downArrow} alt="" className="h-8 w-8 mt-1.75" />
       </div>
 
       {/* Clouds */}
       <img
         src={clouds}
+        ref={cloudsRef}
         alt=""
         aria-hidden="true"
         className="absolute bottom-0 left-0 w-full"
       />
 
       {/* white glow  */}
-      <EclipseGlow />
+      <EllipseGlow ellipseRef={ellipseRef}/>
 
       {/* Birds */}
       <DecorativeBirds />

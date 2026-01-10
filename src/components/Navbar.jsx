@@ -1,8 +1,18 @@
+import { useRef } from "react";
 import logo from "/logo.svg";
+import { useGSAP } from "@gsap/react";
+import { navbarAnimation } from "../animations/navbar.animation";
 
 const Navbar = () => {
+
+  const navRef = useRef(null)
+
+  useGSAP(() => {
+    navbarAnimation(navRef)
+  },[])
+  
   return (
-    <header className="absolute top-10 left-1/2 z-20 -translate-x-1/2">
+    <header ref={navRef} className="absolute top-10 left-1/2 z-20 -translate-x-1/2 ">
       <nav className="flex w-300 items-center justify-between rounded-full bg-white px-5 pl-6 py-5 shadow-2xs">
         <img src={logo} alt="Feeble logo" className="h-8.5 w-[106.94px]" />
 
